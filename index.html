@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="水手跟读" />
+  <meta name="theme-color" content="#14507A" id="metaThemeColor" />
+  <title>水手英语 · 教材单词跟读</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css?v=2.0.0" />
+</head>
+<body class="theme-light">
+  <div id="app" class="app-shell">
+    <!-- 主视图由 app.js 动态渲染：picker | player | settings -->
+  </div>
+
+  <!-- 口袋防误触全屏遮罩 -->
+  <div id="pocketOverlay" class="pocket-overlay hidden" role="dialog" aria-label="口袋防误触模式">
+    <div class="pocket-card">
+      <div class="pocket-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div class="pocket-title">口袋防误触已开启</div>
+      <div class="pocket-sub">屏幕触控已锁定 · 持续跟读中</div>
+      <div id="pocketWord" class="pocket-word">—</div>
+      <div id="pocketZh" class="pocket-zh"></div>
+      <div id="pocketPhase" class="pocket-phase">准备中</div>
+      <button id="pocketUnlockBtn" type="button" class="pocket-unlock-btn">连点两次此处解锁屏幕</button>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- 唯一原生音频播放器（负责连续拼装音轨与 iOS 锁屏/AirPods MediaSession 保活） -->
+  <audio id="mainAudio" playsinline webkit-playsinline preload="auto"></audio>
+
+  <script src="./data/vocab-data.js?v=2.0.0"></script>
+  <script src="./app.js?v=2.0.0"></script>
+</body>
+</html>

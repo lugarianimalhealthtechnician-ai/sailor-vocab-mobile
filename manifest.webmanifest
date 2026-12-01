@@ -1,0 +1,25 @@
+{
+  "name": "水手英语 · 教材单词跟读",
+  "short_name": "水手跟读",
+  "description": "《值班水手英语听力与会话》5章18节手机端离线单词连续跟读随身听",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08131E",
+  "theme_color": "#14507A",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
